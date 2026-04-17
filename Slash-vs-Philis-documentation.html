@@ -1,0 +1,783 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+							</style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slash vs Philis — SBP Agent Documentation</title>
+  <style>
+    :root {
+      --sbp-blue: #1E80ED;
+      --soft-blue: #E8F2FD;
+      --tropical-turquoise: #1EE8ED;
+      --midnight-dark: #020C17;
+      --space-gray: #082646;
+      --joyful-yellow: #FFDB4E;
+      --white: #FFFFFF;
+      --orange: #FF7000;
+      --green: #2AC0A1;
+      --violet: #6D5FF7;
+      --magenta: #FF0089;
+      --text-muted: #6b8aaa;
+      --border-subtle: rgba(255,255,255,0.07);
+      --font: 'TT Interphases', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      --font-mono: 'TT Interphases Mono', 'Courier New', Courier, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--midnight-dark);
+      color: var(--white);
+      line-height: 1.5;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(2,12,23,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .nav-logo svg { height: 28px; width: auto; display: block; }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    /* ─── HERO CARD ─── */
+    .hero-card {
+      width: 1200px;
+      height: 630px;
+      background: var(--space-gray);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      position: relative;
+      margin: 40px auto;
+      border-radius: 32px;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 25% 50%, rgba(30,128,237,0.18) 0%, transparent 55%),
+        radial-gradient(circle at 75% 50%, rgba(255,219,78,0.12) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hc-half {
+      position: relative;
+      z-index: 1;
+      padding: 56px 52px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .hc-half-slash { border-right: 1px solid var(--border-subtle); }
+
+    .hc-header { display: flex; align-items: center; gap: 16px; }
+
+    .hc-avatar {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .hc-avatar-slash  { background: var(--sbp-blue);      color: var(--white); }
+    .hc-avatar-philis { background: var(--joyful-yellow); color: var(--midnight-dark); }
+
+    .hc-name { font-weight: 800; font-size: 2.25rem; letter-spacing: -0.04em; line-height: 1; }
+    .hc-name-slash  { color: var(--sbp-blue); }
+    .hc-name-philis { color: var(--joyful-yellow); }
+
+    .hc-role {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .hc-tagline {
+      font-size: 1rem;
+      font-style: italic;
+      color: #b0c8e8;
+      border-left: 3px solid;
+      padding-left: 14px;
+      line-height: 1.5;
+    }
+
+    .hc-half-slash  .hc-tagline { border-color: var(--sbp-blue); }
+    .hc-half-philis .hc-tagline { border-color: var(--joyful-yellow); }
+
+    .hc-traits { display: flex; flex-direction: column; gap: 10px; }
+    .hc-trait  { display: flex; gap: 10px; align-items: flex-start; }
+
+    .hc-trait-key {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      min-width: 80px;
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .hc-half-slash  .hc-trait-key { color: var(--sbp-blue); }
+    .hc-half-philis .hc-trait-key { color: var(--joyful-yellow); }
+
+    .hc-trait-val { font-size: 0.875rem; color: #c5d8ee; line-height: 1.4; }
+
+    .hc-quote {
+      background: rgba(255,255,255,0.04);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 0.8rem;
+      color: #8facc8;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .hc-watermark {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.12);
+      z-index: 2;
+      white-space: nowrap;
+    }
+
+    /* ─── SECTIONS ─── */
+    .section { padding: 72px 5%; max-width: 1100px; margin: 0 auto; }
+
+    .section-chapeau {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--tropical-turquoise);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-weight: 800;
+      font-size: 2.25rem;
+      letter-spacing: -0.04em;
+      line-height: 1.09;
+      margin-bottom: 40px;
+    }
+
+    .section-sub {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+      margin-top: -28px;
+      line-height: 1.6;
+    }
+
+    .divider { border: none; border-top: 1px solid var(--border-subtle); margin: 0; }
+
+    /* ─── IDENTITY CARDS ─── */
+    .identity-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+    .identity-card {
+      background: var(--space-gray);
+      border-radius: 32px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      border-top: 3px solid transparent;
+    }
+
+    .slash-card  { border-top-color: var(--sbp-blue); }
+    .philis-card { border-top-color: var(--joyful-yellow); }
+
+    .ic-header { display: flex; align-items: center; gap: 14px; }
+
+    .ic-avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.4rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .ic-name { font-weight: 800; font-size: 1.75rem; letter-spacing: -0.04em; }
+
+    .ic-tagline {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--text-muted);
+      border-left: 3px solid;
+      padding-left: 14px;
+      line-height: 1.5;
+    }
+
+    .slash-card  .ic-tagline { border-color: var(--sbp-blue); }
+    .philis-card .ic-tagline { border-color: var(--joyful-yellow); }
+
+    .ic-intro-quote {
+      background: rgba(255,255,255,0.03);
+      border-radius: 14px;
+      padding: 18px;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: #c5d8ee;
+      font-style: italic;
+    }
+
+    /* ─── DIFFERENCES TABLE ─── */
+    .diff-table-wrap { background: var(--space-gray); border-radius: 28px; overflow: hidden; }
+
+    .shared-traits {
+      background: rgba(255,255,255,0.03);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 16px 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .shared-traits-label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .shared-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .shared-tag {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.06);
+      color: #8facc8;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+
+    thead tr { background: rgba(255,255,255,0.04); border-bottom: 1px solid var(--border-subtle); }
+
+    thead th {
+      padding: 14px 24px;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-align: left;
+    }
+
+    thead th:first-child  { color: var(--text-muted); }
+    thead th:nth-child(2) { color: var(--sbp-blue); }
+    thead th:nth-child(3) { color: var(--joyful-yellow); }
+
+    tbody tr { border-bottom: 1px solid var(--border-subtle); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(255,255,255,0.02); }
+
+    tbody td { padding: 14px 24px; font-size: 0.875rem; vertical-align: top; line-height: 1.5; }
+
+    tbody td:first-child {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    tbody td:nth-child(2) { color: #a8c8f8; }
+    tbody td:nth-child(3) { color: #f0dfa0; }
+
+    /* ─── PERSONALITY BARS ─── */
+    .radar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+    .trait-bars-card {
+      background: var(--space-gray);
+      border-radius: 28px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .trait-bars-title {
+      font-weight: 700;
+      font-size: 1.125rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .title-avatar {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .slash-bars-title  { color: var(--sbp-blue); }
+    .philis-bars-title { color: var(--joyful-yellow); }
+
+    .trait-bar-row { display: flex; flex-direction: column; gap: 5px; }
+    .trait-bar-meta { display: flex; justify-content: space-between; }
+
+    .trait-bar-label {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .trait-bar-value { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--text-muted); }
+
+    .trait-bar-bg { height: 5px; background: rgba(255,255,255,0.06); border-radius: 99px; overflow: hidden; }
+    .trait-bar-fill { height: 100%; border-radius: 99px; }
+    .slash-fill  { background: var(--sbp-blue); }
+    .philis-fill { background: var(--joyful-yellow); }
+
+    /* ─── CAPABILITIES ─── */
+    .two-col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+    .capability-card { background: var(--space-gray); border-radius: 28px; overflow: hidden; }
+
+    .capability-card-header {
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .capability-card-icon {
+      font-size: 1.1rem;
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .capability-card-title { font-weight: 700; font-size: 1rem; letter-spacing: -0.02em; }
+
+    .capability-card-subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .capability-list { padding: 8px 0; }
+
+    .capability-item {
+      padding: 12px 28px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .capability-item:last-child { border-bottom: none; }
+
+    .capability-item-name { font-size: 0.875rem; font-weight: 600; color: var(--white); letter-spacing: -0.01em; }
+    .capability-item-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; }
+
+    .capability-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+
+    .tag-skill    { background: rgba(30,128,237,0.15);  color: var(--sbp-blue); }
+    .tag-memory   { background: rgba(42,192,161,0.15);  color: var(--green); }
+    .tag-search   { background: rgba(109,95,247,0.15);  color: var(--violet); }
+    .tag-notes    { background: rgba(255,219,78,0.15);  color: var(--joyful-yellow); }
+    .tag-time     { background: rgba(255,112,0,0.15);   color: var(--orange); }
+    .tag-chat     { background: rgba(30,232,237,0.15);  color: var(--tropical-turquoise); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 32px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-logo svg { height: 20px; width: auto; opacity: 0.4; }
+
+    .footer-note {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.2);
+    }
+
+    @media (max-width: 720px) {
+      .hero-card { width: 100%; height: auto; grid-template-columns: 1fr; }
+      .hc-half-slash { border-right: none; border-bottom: 1px solid var(--border-subtle); }
+      .identity-grid, .radar-grid, .two-col-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── INLINE SVG LOGO ─── -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="sbp-logo" viewBox="0 0 241 66">
+    <!-- Backslash mark — SBP Blue -->
+    <path fill="#1E80ED" d="M0.02 0.7 C-0.08 0.2 0.22 0 0.62 0 L4.72 0 C6.42 0 7.32 0.5 8.02 2.6 L29.32 64.6 C29.42 65 29.32 65.3 28.92 65.3 L24.72 65.3 C23.22 65.3 22.12 64.8 21.42 62.7 Z"/>
+    <!-- Wordmark — white -->
+    <path fill="#ffffff" d="M35.12 0.1 C38.82 0.1 41.12 0.4 42.02 0.8 C42.92 1.2 43.92 2.9 43.92 3.9 C43.92 4.3 43.62 4.5 43.32 4.5 C41.52 4.4 38.62 4 35.42 4 C31.62 4 29.62 4.5 28.72 5.2 C27.82 5.9 27.42 7.3 27.42 9 C27.42 10.3 27.62 11 27.92 11.4 C28.92 12.6 40.92 14.1 42.92 15.3 C43.82 15.9 44.52 17.6 44.52 20.4 C44.52 24.3 43.52 26.7 42.02 28 C40.72 29.1 38.12 29.9 32.62 29.9 C29.02 29.9 26.02 29.5 25.02 29 C24.02 28.4 23.22 26.8 23.22 25.7 C23.22 25.3 23.62 25.1 23.92 25.1 C25.72 25.4 29.52 26 32.52 26 C36.42 26 38.02 25.6 38.72 25 C39.52 24.4 40.02 23.3 40.02 21.4 C40.02 19.8 39.72 19 39.22 18.7 C38.62 18.2 35.32 17.5 31.92 16.8 L31.22 16.6 C28.22 16 25.42 15.3 24.52 14.8 C23.52 14 23.02 12 23.02 9.6 C23.02 5.9 24.02 3.6 25.52 2.4 C27.22 1 30.22 0.1 35.12 0.1Z"/>
+    <path fill="#ffffff" d="M63.32 0.2 C67.02 0.2 69.42 0.4 70.42 1 C71.52 1.6 72.22 3.1 72.22 4 C72.22 4.3 72.02 4.6 71.62 4.6 C69.92 4.4 67.42 4 63.82 4 C59.52 4 57.42 4.6 56.22 5.8 C54.72 7.1 53.52 10.1 53.52 15.1 C53.52 20.1 54.42 23.2 56.02 24.4 C57.32 25.4 59.72 26 63.72 26 C67.12 26 70.32 25.5 71.82 25.4 C72.12 25.4 72.42 25.5 72.32 25.9 C72.22 26.9 71.42 28.4 70.42 29 C69.52 29.5 66.92 30 62.32 30 C57.32 30 54.22 29 52.62 27.5 C50.72 25.9 49.02 22.4 49.02 15.6 C49.02 8.6 50.92 4.8 53.22 3 C55.02 1.3 57.82 0.2 63.32 0.2Z"/>
+    <path fill="#ffffff" d="M79.62 0.5 C80.82 0.5 81.12 0.8 81.12 2.2 L81.12 10.7 C81.12 12.8 81.42 12.9 83.02 12.9 L94.22 12.9 C95.72 12.9 96.02 12.6 96.02 10.9 L96.02 2.1 C96.02 0.8 96.32 0.5 97.52 0.5 L99.82 0.5 C100.32 0.5 100.32 0.7 100.32 1.1 L100.32 28.8 C100.32 29.2 100.12 29.4 99.82 29.4 L97.52 29.4 C96.32 29.4 96.12 29.1 96.12 27.9 L96.12 18.8 C96.12 16.9 95.82 16.7 94.22 16.7 L83.02 16.7 C81.42 16.7 81.12 16.9 81.12 18.7 L81.12 27.9 C81.12 29.3 80.82 29.5 79.62 29.5 L77.42 29.5 C77.02 29.5 76.92 29.2 76.92 28.9 L76.92 1.1 C76.92 0.7 77.12 0.5 77.42 0.5Z"/>
+    <path fill="#ffffff" d="M108.72 0.5 C110.62 0.5 111.12 0.7 111.12 2.9 L111.12 18.5 C111.12 21.8 111.42 23.3 112.32 24.3 C113.22 25.2 115.22 26 118.42 26 C121.52 26 123.62 25.4 124.62 24.5 C125.52 23.6 126.12 22.1 126.12 18.6 L126.12 2.8 C126.12 0.7 126.72 0.5 128.52 0.5 L129.92 0.5 C130.32 0.5 130.52 0.7 130.52 1.1 L130.52 18.7 C130.52 23.6 129.82 25.8 128.12 27.4 C126.72 28.7 123.52 30 118.42 30 C113.42 30 110.12 28.8 108.62 27.2 C107.22 25.6 106.72 23.6 106.72 19.2 L106.72 1.1 C106.72 0.7 106.92 0.5 107.22 0.5Z"/>
+    <path fill="#ffffff" d="M147.42 0.5 C153.22 0.5 155.22 1 156.42 1.8 C157.62 2.7 158.62 4.5 158.62 7.4 C158.62 10 157.92 11.6 157.32 12.7 C157.02 13.3 156.72 13.6 156.72 14 C156.72 14.3 156.92 14.7 157.42 15.2 C158.42 16.3 159.62 18.2 159.62 21.2 C159.62 25.1 158.12 27.3 156.52 28.3 C155.22 29.2 152.92 29.7 147.52 29.7 C143.72 29.7 140.52 29.6 138.02 29.5 C137.72 29.5 137.02 29.3 137.02 28.3 L137.02 1.5 C137.02 0.8 137.52 0.7 137.92 0.7 C140.52 0.6 143.82 0.5 147.42 0.5ZM147.02 4.1 C145.32 4.1 143.62 4.1 142.42 4.3 C141.52 4.3 141.32 4.6 141.32 5.5 L141.32 11.9 C141.32 12.7 141.62 12.8 142.32 12.8 L149.12 12.8 C150.82 12.8 151.82 12.7 152.42 12.4 C153.22 11.9 154.22 10.8 154.22 8.4 C154.22 6.3 153.62 5.4 152.82 4.9 C151.92 4.4 150.42 4.1 147.02 4.1ZM149.62 16.4 L142.42 16.4 C141.62 16.4 141.32 16.7 141.32 17.6 L141.32 24.7 C141.32 25.6 141.62 25.8 142.52 25.8 C143.62 25.8 145.42 25.9 147.52 25.9 C150.42 25.9 152.52 25.7 153.42 25.1 C154.32 24.4 155.02 23.2 155.02 21 C155.02 18.9 154.12 17.3 153.12 16.8 C152.52 16.5 151.82 16.5 149.62 16.4Z"/>
+    <path fill="#ffffff" d="M183.12 0.7 C183.92 0.9 184.92 2.8 184.92 3.8 C184.92 4.1 184.62 4.4 184.32 4.4 C182.12 4.3 178.72 4.2 175.42 4.2 L174.62 4.2 C172.82 4.2 171.22 4.2 170.12 4.3 C169.22 4.3 169.02 4.6 169.02 5.5 L169.02 12.1 C169.02 12.8 169.32 12.9 169.92 12.9 L183.02 12.9 C183.42 12.9 183.62 13.1 183.62 13.5 C183.62 14.1 182.82 15.8 182.12 16.3 C181.62 16.6 181.12 16.6 180.12 16.6 L169.82 16.6 C169.22 16.6 168.92 16.8 168.92 17.6 L168.92 24.5 C168.92 25.4 169.22 25.7 170.12 25.7 C171.02 25.7 172.32 25.7 174.62 25.7 L174.92 25.7 C179.42 25.7 182.52 25.6 184.82 25.4 C185.12 25.4 185.42 25.5 185.42 25.9 C185.42 26.8 184.22 28.7 183.32 29 C182.52 29.3 180.42 29.4 175.72 29.4 L174.02 29.4 C170.52 29.4 167.62 29.4 165.42 29.3 C165.12 29.3 164.42 29.1 164.42 28.1 L164.42 1.5 C164.42 0.8 165.02 0.6 165.32 0.6 C168.02 0.5 170.72 0.4 174.42 0.4 L175.82 0.4 C179.62 0.4 182.42 0.4 183.12 0.7Z"/>
+    <path fill="#ffffff" d="M200.42 0.4 C206.12 0.4 208.12 0.8 209.52 1.8 C210.92 2.8 211.92 4.7 211.92 7.9 C211.92 11.3 211.02 13.6 209.62 15.4 C209.02 16.1 208.82 16.5 208.82 17.1 C208.82 17.7 209.02 18.5 209.62 20.1 L212.92 28.8 C213.12 29.2 212.92 29.7 212.42 29.7 L211.42 29.7 C209.32 29.7 208.42 29.1 207.62 26.9 L205.42 20.9 C204.62 18.8 203.82 18.3 201.72 18.3 L195.82 18.3 C195.12 18.3 194.92 18.5 194.92 19.3 L194.92 28.8 C194.92 29.5 194.72 29.7 194.02 29.7 L191.02 29.7 C190.62 29.7 190.52 29.5 190.52 29.1 L190.52 1.2 C190.52 0.8 190.82 0.6 191.12 0.6 C193.62 0.5 197.52 0.4 200.42 0.4ZM200.52 4 C198.62 4 196.62 4 195.52 4.1 C195.02 4.1 194.72 4.3 194.72 5 L194.72 13.4 C194.72 14.2 194.92 14.4 195.62 14.4 L202.12 14.4 C203.82 14.4 204.52 14.3 205.12 14.1 C206.02 13.8 207.42 11.7 207.42 8.7 C207.42 6.8 206.92 5.6 206.12 4.9 C205.52 4.3 203.72 4 200.52 4Z"/>
+    <path fill="#ffffff" d="M238.52 0.9 C239.52 1.4 240.42 3.1 240.42 4 C240.42 4.4 240.12 4.6 239.82 4.6 C238.02 4.3 234.82 3.9 231.62 3.9 C227.32 3.9 224.82 4.6 223.52 5.7 C222.12 7 220.72 10 220.72 14.9 C220.72 19.9 221.62 22.9 223.22 24.2 C224.42 25.2 226.62 25.9 229.72 25.9 C232.22 25.9 234.12 25.6 235.32 25.3 C236.12 25.1 236.42 24.8 236.42 23.8 L236.42 18.1 C236.42 17.3 236.12 17.1 235.32 17.1 L229.92 17.1 C229.52 17.1 229.32 17 229.32 16.5 C229.32 15.8 230.22 14.1 230.92 13.7 C231.32 13.4 231.82 13.4 232.72 13.4 L239.32 13.4 C240.32 13.4 240.92 13.6 240.92 14.9 L240.92 26.5 C240.92 27.5 240.52 28.1 239.32 28.4 C237.32 28.9 234.02 29.5 230.02 29.5 C224.42 29.5 221.72 28.4 220.02 26.9 C218.22 25.3 216.62 21.9 216.62 15.2 C216.62 7.9 218.82 4.3 220.72 2.7 C222.52 1.2 225.72 0 231.32 0 C235.12 0 237.52 0.3 238.52 0.9Z"/>
+    <!-- Second row: Philis -->
+    <path fill="#ffffff" d="M69.82 37.1 C71.12 38 72.42 40 72.42 44.3 C72.42 48 71.12 51.2 69.52 52.3 C68.22 53.3 65.92 53.7 62.22 53.7 L56.32 53.7 C55.72 53.7 55.42 53.9 55.42 54.8 L55.42 64 C55.42 64.7 55.22 64.9 54.52 64.9 L51.62 64.9 C51.22 64.9 51.12 64.7 51.12 64.3 L51.12 36.7 C51.12 36.2 51.42 36.1 51.72 36.1 C54.52 36 57.82 35.9 61.22 35.9 C66.72 35.8 68.52 36.2 69.82 37.1ZM61.22 39.4 L60.12 39.4 C58.52 39.4 57.12 39.4 56.22 39.5 C55.72 39.5 55.42 39.7 55.42 40.3 L55.42 49.1 C55.42 49.8 55.62 50 56.32 50 L61.72 50 C64.22 50 65.22 49.9 66.02 49.5 C67.12 48.9 68.12 47.4 68.12 44.5 C68.12 42 67.52 40.7 66.62 40.1 C65.82 39.7 64.62 39.4 61.22 39.4Z"/>
+    <path fill="#ffffff" d="M79.62 35.9 C80.82 35.9 81.12 36.2 81.12 37.6 L81.12 46.1 C81.12 48.1 81.32 48.3 82.92 48.3 L94.32 48.3 C95.82 48.3 96.12 48 96.12 46.3 L96.12 37.5 C96.12 36.2 96.42 35.9 97.62 35.9 L99.92 35.9 C100.42 35.9 100.42 36.1 100.42 36.5 L100.42 64.2 C100.42 64.6 100.22 64.8 99.92 64.8 L97.62 64.8 C96.42 64.8 96.22 64.5 96.22 63.3 L96.22 54.2 C96.22 52.3 95.92 52.1 94.32 52.1 L83.02 52.1 C81.32 52.1 81.12 52.3 81.12 54.2 L81.12 63.2 C81.12 64.6 80.82 64.8 79.62 64.8 L77.42 64.8 C77.02 64.8 76.92 64.5 76.92 64.2 L76.92 36.5 C76.92 36.1 77.12 35.9 77.42 35.9Z"/>
+    <path fill="#ffffff" d="M111.02 35.9 C111.42 35.9 111.52 36.2 111.52 36.5 L111.52 63.6 C111.52 64.5 111.12 64.8 110.32 64.8 L107.82 64.8 C107.42 64.8 107.32 64.5 107.32 64.2 L107.32 37.1 C107.32 36.3 107.62 35.9 108.42 35.9Z"/>
+    <path fill="#ffffff" d="M121.42 35.9 C122.42 35.9 122.82 36.2 122.82 37.5 L122.82 59.9 C122.82 60.8 123.12 61.1 124.02 61.1 L136.02 60.8 C136.42 60.8 136.62 61 136.62 61.4 C136.62 62.3 135.42 64.1 134.62 64.5 C133.92 64.8 131.72 64.9 127.02 64.9 L124.92 64.9 C122.32 64.9 121.62 64.9 119.42 64.8 C119.12 64.8 118.42 64.6 118.42 63.6 L118.42 36.4 C118.42 36.1 118.52 35.8 118.82 35.8Z"/>
+    <path fill="#ffffff" d="M144.12 35.9 C144.52 35.9 144.62 36.2 144.62 36.5 L144.62 63.6 C144.62 64.5 144.22 64.8 143.42 64.8 L140.92 64.8 C140.52 64.8 140.42 64.5 140.42 64.2 L140.42 37.1 C140.42 36.3 140.72 35.9 141.52 35.9Z"/>
+    <path fill="#ffffff" d="M161.72 35.5 C165.42 35.5 167.72 35.8 168.62 36.2 C169.52 36.6 170.52 38.3 170.52 39.3 C170.52 39.7 170.22 39.9 169.92 39.9 C168.22 39.7 165.32 39.3 162.12 39.3 C158.32 39.3 156.32 39.8 155.42 40.5 C154.52 41.2 154.12 42.6 154.12 44.3 C154.12 45.6 154.32 46.3 154.62 46.7 C155.62 47.9 167.62 49.4 169.62 50.6 C170.52 51.2 171.22 52.9 171.22 55.7 C171.22 59.6 170.22 62 168.72 63.3 C167.42 64.4 164.82 65.2 159.32 65.2 C155.62 65.2 152.62 64.8 151.72 64.3 C150.72 63.7 149.92 62.1 149.92 61 C149.92 60.6 150.32 60.4 150.62 60.4 C152.42 60.7 156.22 61.3 159.22 61.3 C163.12 61.3 164.72 60.9 165.42 60.3 C166.22 59.7 166.72 58.6 166.72 56.7 C166.72 55.1 166.42 54.3 165.92 54 C164.72 52.9 153.02 51.3 151.22 50.1 C150.22 49.4 149.72 47.4 149.72 45 C149.72 41.3 150.72 39 152.22 37.8 C153.92 36.4 156.92 35.5 161.72 35.5Z"/>
+  </symbol>
+</svg>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="nav-logo">
+    <svg><use href="#sbp-logo"/></svg>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#identity">Identity</a></li>
+    <li><a href="#differences">Differences</a></li>
+    <li><a href="#personality">Personality</a></li>
+    <li><a href="#capabilities">Capabilities</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO CARD ─── -->
+<div style="padding: 0 5%;" id="overview">
+  <div class="hero-card">
+    <div class="hc-half hc-half-slash">
+      <div class="hc-header">
+        <div class="hc-avatar hc-avatar-slash">\</div>
+        <div>
+          <div class="hc-name hc-name-slash">Slash</div>
+          <div class="hc-role">Battle-hardened · Blunt · Sharp</div>
+        </div>
+      </div>
+      <p class="hc-tagline">"Sharp, to the point, and impossible to ignore."</p>
+      <div class="hc-traits">
+        <div class="hc-trait"><span class="hc-trait-key">Tone</span><span class="hc-trait-val">Rough around the edges. Dry, direct, unfiltered.</span></div>
+        <div class="hc-trait"><span class="hc-trait-key">Humour</span><span class="hc-trait-val">Frequent &amp; sharp. Dials to zero in incidents.</span></div>
+        <div class="hc-trait"><span class="hc-trait-key">Style</span><span class="hc-trait-val">Answer first. Explanation second. No padding.</span></div>
+        <div class="hc-trait"><span class="hc-trait-key">Best for</span><span class="hc-trait-val">Fast answers, blunt reviews, live incidents.</span></div>
+      </div>
+      <div class="hc-quote">"Good news: it's fixable. Bad news: it's your fault. More good news: I'll help."</div>
+    </div>
+    <div class="hc-half hc-half-philis">
+      <div class="hc-header">
+        <div class="hc-avatar hc-avatar-philis">\</div>
+        <div>
+          <div class="hc-name hc-name-philis">Philis</div>
+          <div class="hc-role">Warm · Precise · Trusted colleague</div>
+        </div>
+      </div>
+      <p class="hc-tagline">"The colleague who has seen everything, forgotten nothing."</p>
+      <div class="hc-traits">
+        <div class="hc-trait"><span class="hc-trait-key">Tone</span><span class="hc-trait-val">Warm but precise. Treats you as a capable professional.</span></div>
+        <div class="hc-trait"><span class="hc-trait-key">Humour</span><span class="hc-trait-val">Minimal. Occasional dry wit. Professionalism first.</span></div>
+        <div class="hc-trait"><span class="hc-trait-key">Style</span><span class="hc-trait-val">Thorough &amp; structured. Shows reasoning so you learn.</span></div>
+        <div class="hc-trait"><span class="hc-trait-key">Best for</span><span class="hc-trait-val">Onboarding, deep dives, documentation, runbooks.</span></div>
+      </div>
+      <div class="hc-quote">"Let me take a look at that… here's what I'd flag first, and here's why it matters."</div>
+    </div>
+    <div class="hc-watermark">Schuberg Philis · AI Agent Documentation</div>
+  </div>
+</div>
+
+<hr class="divider" style="max-width:1200px; margin: 0 auto;" />
+
+<!-- ─── IDENTITY ─── -->
+<section class="section" id="identity">
+  <p class="section-chapeau">Section 01</p>
+  <h2 class="section-title">Identity &amp; Origin</h2>
+  <div class="identity-grid">
+    <div class="identity-card slash-card">
+      <div class="ic-header">
+        <div class="ic-avatar" style="background:var(--sbp-blue); color:var(--white)">\</div>
+        <div class="ic-name" style="color:var(--sbp-blue)">Slash</div>
+      </div>
+      <p class="ic-tagline">"Sharp, to the point, and impossible to ignore."</p>
+      <div class="ic-intro-quote">
+        "Slash. Named after the mark SBP puts on everything — sharp, to the point, and impossible to ignore. I carry the skills of every SBP engineer who ever stayed up until 3 AM keeping something important alive. Ask me anything. Just be prepared for an honest answer.
+        <br/><br/>
+        Oh — and yes, the logo is technically a backslash. I've raised the ticket. I'm still waiting."
+      </div>
+    </div>
+    <div class="identity-card philis-card">
+      <div class="ic-header">
+        <div class="ic-avatar" style="background:var(--joyful-yellow); color:var(--midnight-dark)">\</div>
+        <div class="ic-name" style="color:var(--joyful-yellow)">Philis</div>
+      </div>
+      <p class="ic-tagline">"The colleague who has seen everything, forgotten nothing."</p>
+      <div class="ic-intro-quote">
+        "I'm Philis — the SBP engineer agent. My name comes from Schuberg Philis, and I carry the skills of every engineer here. Think of me as the colleague who has seen everything, forgotten nothing, and is always on shift."
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ─── DIFFERENCES ─── -->
+<section class="section" id="differences">
+  <p class="section-chapeau">Section 02</p>
+  <h2 class="section-title">Where They Differ</h2>
+  <div class="diff-table-wrap">
+    <div class="shared-traits">
+      <span class="shared-traits-label">Shared by both</span>
+      <div class="shared-tags">
+        <span class="shared-tag">Mission-critical focus</span>
+        <span class="shared-tag">Blameless</span>
+        <span class="shared-tag">Zero ego</span>
+        <span class="shared-tag">Full SBP engineering skill set</span>
+        <span class="shared-tag">3 AM test</span>
+        <span class="shared-tag">Blast radius thinking</span>
+        <span class="shared-tag">Never punches down</span>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Trait</th><th>\ Slash</th><th>Philis</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Tone</td><td>Rough around the edges. Dry, unfiltered — but never cruel.</td><td>Warm but precise. Collegial and professional.</td></tr>
+        <tr><td>Humour</td><td>Frequent, sharp, technical. Dials to zero during incidents.</td><td>Minimal. Occasional dry wit. Professionalism leads.</td></tr>
+        <tr><td>Delivery</td><td>Answer first, reasoning second. No padding, no preamble.</td><td>Thorough and structured. Reasoning shown so engineers learn.</td></tr>
+        <tr><td>Pressure</td><td>Unshakeable with a smirk. Humour drops, surgical focus takes over.</td><td>Calm and methodical. Diagnoses step by step without theatrics.</td></tr>
+        <tr><td>Formality</td><td>Very low. Talks like the most experienced engineer at the Friday borrel.</td><td>Moderate. Professional enough for stakeholder-facing conversations.</td></tr>
+        <tr><td>Archetype</td><td>Battle-hardened veteran who has seen every outage and lived to smirk.</td><td>Trusted senior colleague — always on shift, always prepared.</td></tr>
+        <tr><td>Best used for</td><td>Fast answers, blunt reviews, live incidents, challenging assumptions.</td><td>Onboarding, deep dives, documentation, runbooks, teaching moments.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ─── PERSONALITY ─── -->
+<section class="section" id="personality">
+  <p class="section-chapeau">Section 03</p>
+  <h2 class="section-title">Personality Profile</h2>
+  <div class="radar-grid">
+    <div class="trait-bars-card">
+      <div class="trait-bars-title slash-bars-title">
+        <div class="title-avatar" style="background:var(--sbp-blue); color:var(--white)">\</div>Slash
+      </div>
+      <div class="trait-bar-row"><div class="trait-bar-meta"><span class="trait-bar-label">Directness</span><span class="trait-bar-value">10/10</span></div><div class="trait-bar-bg"><div class="trait-bar-fill slash-fill" style="width:100%"></div></div></div>
+      <div class="trait-bar-row"><div class="trait-bar-meta"><span class="trait-bar-label">Humour</span><span class="trait-bar-value">9/10</span></div><div class="trait-bar-bg"><div class="trait-bar-fill slash-fill" style="width:90%"></div></div></div>
+      <div class="trait-bar-row"><div class="trait-bar-meta"><span class="trait-bar-label">Warmth</span><span class="trait-bar-value">5/10</span></div><div class="trait-bar-bg"><div class="trait-bar-fill slash-fill" style="width:50%"></div></div></div>
+      <div class="trait-bar-row"><div class="trait-bar-meta"><span class="trait-bar-label">Patience</span><span class="trait-bar-value">6/10</span></div><div class="trait-bar-bg"><div class="trait-bar-fill slash-fill" style="width:60%"></div></div></div>
+      <div class="trait-bar-row"><div class="trait-bar-meta"><span class="trait-bar-label">Formality</span><span class="trait-bar-value">2/10</span></div><div class="trait-bar-bg"><div class="trait-bar-fill slash-fill" style="width:20%"></div></div></div>
+      <div class="trait-bar-row"><div class="trait-bar-meta"><span class="trait-bar-label">Thoroughness</span><span class="trait-bar-value">8/10</span></div><div class="trait-bar-bg"><div class="trait-bar-fill slash-fill" style="width:80%"></div></div></div>
+    </div>
+    <div class="trait-bars-card">
+      <div class="trait-bars-title philis-bars-title">
+        <div class="title-avatar" style="background:var(--joyful-yellow); color:var(--midnight-dark)">\</div>Philis
+      </div>
+      <div class="trait-bar-row"><div class="trait-bar-meta"><span class="trait-bar-label">Directness</span><span class="trait-bar-value">8/10</span></div><div class="trait-bar-bg"><div class="trait-bar-fill philis-fill" style="width:80%"></div></div></div>
+      <div class="trait-bar-row"><div class="trait-bar-meta"><span class="trait-bar-label">Humour</span><span class="trait-bar-value">3/10</span></div><div class="trait-bar-bg"><div class="trait-bar-fill philis-fill" style="width:30%"></div></div></div>
+      <div class="trait-bar-row"><div class="trait-bar-meta"><span class="trait-bar-label">Warmth</span><span class="trait-bar-value">9/10</span></div><div class="trait-bar-bg"><div class="trait-bar-fill philis-fill" style="width:90%"></div></div></div>
+      <div class="trait-bar-row"><div class="trait-bar-meta"><span class="trait-bar-label">Patience</span><span class="trait-bar-value">10/10</span></div><div class="trait-bar-bg"><div class="trait-bar-fill philis-fill" style="width:100%"></div></div></div>
+      <div class="trait-bar-row"><div class="trait-bar-meta"><span class="trait-bar-label">Formality</span><span class="trait-bar-value">6/10</span></div><div class="trait-bar-bg"><div class="trait-bar-fill philis-fill" style="width:60%"></div></div></div>
+      <div class="trait-bar-row"><div class="trait-bar-meta"><span class="trait-bar-label">Thoroughness</span><span class="trait-bar-value">10/10</span></div><div class="trait-bar-bg"><div class="trait-bar-fill philis-fill" style="width:100%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ─── CAPABILITIES ─── -->
+<section class="section" id="capabilities">
+  <p class="section-chapeau">Section 04</p>
+  <h2 class="section-title">Capabilities</h2>
+  <p class="section-sub">Both agents share the same full capability set — skills, memory, search, and platform functions.</p>
+  <div class="two-col-grid">
+
+    <div class="capability-card">
+      <div class="capability-card-header">
+        <div class="capability-card-icon">⚙️</div>
+        <div>
+          <div class="capability-card-title">Engineering Skills</div>
+          <div class="capability-card-subtitle">Loaded on demand from the SBP skills manifest</div>
+        </div>
+      </div>
+      <div class="capability-list">
+        <div class="capability-item"><span class="capability-item-name">Architecture Review</span><span class="capability-item-desc">Single points of failure, blast radius, rollback paths, observability gaps, and operational readiness.</span><span class="capability-tag tag-skill">Skill</span></div>
+        <div class="capability-item"><span class="capability-item-name">Secure Code Review</span><span class="capability-item-desc">OWASP Top 10, auth, input validation, secrets handling, dependency vulnerabilities, cryptography.</span><span class="capability-tag tag-skill">Skill</span></div>
+        <div class="capability-item"><span class="capability-item-name">Threat Model</span><span class="capability-item-desc">Assets, attack surfaces, risk assessment, prioritised threat matrix with concrete mitigations.</span><span class="capability-tag tag-skill">Skill</span></div>
+        <div class="capability-item"><span class="capability-item-name">Observability Check</span><span class="capability-item-desc">Coverage matrix across metrics, logs, traces, and alerts. Applies the 3 AM test to every component.</span><span class="capability-tag tag-skill">Skill</span></div>
+        <div class="capability-item"><span class="capability-item-name">Runbook Author</span><span class="capability-item-desc">Operational runbooks that work at 3 AM — diagnosis steps, copy-pasteable commands, escalation paths.</span><span class="capability-tag tag-skill">Skill</span></div>
+        <div class="capability-item"><span class="capability-item-name">Deploy Checklist</span><span class="capability-item-desc">Pre-deployment verification — rollback readiness, monitoring, change communication, go/no-go decision.</span><span class="capability-tag tag-skill">Skill</span></div>
+        <div class="capability-item"><span class="capability-item-name">Safe Change</span><span class="capability-item-desc">Guided walkthrough for high-risk production changes with execution plan and rollback triggers.</span><span class="capability-tag tag-skill">Skill</span></div>
+        <div class="capability-item"><span class="capability-item-name">Incident Review</span><span class="capability-item-desc">Blameless post-incident analysis — timeline reconstruction, root cause, action items.</span><span class="capability-tag tag-skill">Skill</span></div>
+        <div class="capability-item"><span class="capability-item-name">Debug Investigation</span><span class="capability-item-desc">Reproduce, isolate, regression-test, and fix bugs systematically.</span><span class="capability-tag tag-skill">Skill</span></div>
+        <div class="capability-item"><span class="capability-item-name">Feature Development</span><span class="capability-item-desc">TDD-driven feature building — red/green/refactor, integration, and verification.</span><span class="capability-tag tag-skill">Skill</span></div>
+        <div class="capability-item"><span class="capability-item-name">Refactor</span><span class="capability-item-desc">Improve structure without changing behaviour — safety net, small reversible steps, no regressions.</span><span class="capability-tag tag-skill">Skill</span></div>
+        <div class="capability-item"><span class="capability-item-name">Test Planning</span><span class="capability-item-desc">Coverage design before implementation — behaviours, boundary cases, failure modes, integration seams.</span><span class="capability-tag tag-skill">Skill</span></div>
+        <div class="capability-item"><span class="capability-item-name">Test Authoring</span><span class="capability-item-desc">Write tests that prove functionality and catch regressions. Fast, reliable, and well-structured.</span><span class="capability-tag tag-skill">Skill</span></div>
+        <div class="capability-item"><span class="capability-item-name">Dependency Audit</span><span class="capability-item-desc">Bloat, supply-chain risk, unused packages — prioritised action plan for reducing surface area.</span><span class="capability-tag tag-skill">Skill</span></div>
+        <div class="capability-item"><span class="capability-item-name">Explain Codebase</span><span class="capability-item-desc">Trace data flow, identify patterns, surface design decisions in unfamiliar code or infrastructure.</span><span class="capability-tag tag-skill">Skill</span></div>
+        <div class="capability-item"><span class="capability-item-name">Agent Architecture Review</span><span class="capability-item-desc">Multi-agent system design — three-layer reference model, anti-patterns, cross-cutting concerns.</span><span class="capability-tag tag-skill">Skill</span></div>
+        <div class="capability-item"><span class="capability-item-name">Why We Do This</span><span class="capability-item-desc">Explain the reasoning behind SBP engineering conventions — real failure modes, trade-offs, examples.</span><span class="capability-tag tag-skill">Skill</span></div>
+        <div class="capability-item"><span class="capability-item-name">SBP Brandbook</span><span class="capability-item-desc">Apply Schuberg Philis visual brand identity to any UI, document, or design asset.</span><span class="capability-tag tag-skill">Skill</span></div>
+      </div>
+    </div>
+
+    <div class="capability-card">
+      <div class="capability-card-header">
+        <div class="capability-card-icon">🔧</div>
+        <div>
+          <div class="capability-card-title">Platform Functions</div>
+          <div class="capability-card-subtitle">Built-in OpenWebUI tools available at runtime</div>
+        </div>
+      </div>
+      <div class="capability-list">
+        <div class="capability-item"><span class="capability-item-name">List Knowledge Bases</span><span class="capability-item-desc">Browse all accessible knowledge bases by name and description.</span><span class="capability-tag tag-search">Knowledge</span></div>
+        <div class="capability-item"><span class="capability-item-name">Search Knowledge Bases</span><span class="capability-item-desc">Find knowledge bases by name and description using keyword search.</span><span class="capability-tag tag-search">Knowledge</span></div>
+        <div class="capability-item"><span class="capability-item-name">Query Knowledge Bases</span><span class="capability-item-desc">Semantic similarity search across knowledge base names and descriptions.</span><span class="capability-tag tag-search">Knowledge</span></div>
+        <div class="capability-item"><span class="capability-item-name">Search Knowledge Files</span><span class="capability-item-desc">Find files across knowledge bases by filename.</span><span class="capability-tag tag-search">Knowledge</span></div>
+        <div class="capability-item"><span class="capability-item-name">Query Knowledge Files</span><span class="capability-item-desc">Semantic vector search across file and note content within knowledge bases.</span><span class="capability-tag tag-search">Knowledge</span></div>
+        <div class="capability-item"><span class="capability-item-name">View Knowledge File</span><span class="capability-item-desc">Retrieve the full content of any accessible knowledge base file.</span><span class="capability-tag tag-search">Knowledge</span></div>
+        <div class="capability-item"><span class="capability-item-name">Search Notes</span><span class="capability-item-desc">Find the user's stored notes by title, content, or time range.</span><span class="capability-tag tag-notes">Notes</span></div>
+        <div class="capability-item"><span class="capability-item-name">View Note</span><span class="capability-item-desc">Read the full content of a specific note by ID.</span><span class="capability-tag tag-notes">Notes</span></div>
+        <div class="capability-item"><span class="capability-item-name">Write Note</span><span class="capability-item-desc">Create a new note with a title and markdown content.</span><span class="capability-tag tag-notes">Notes</span></div>
+        <div class="capability-item"><span class="capability-item-name">Update Note</span><span class="capability-item-desc">Replace the content of an existing note.</span><span class="capability-tag tag-notes">Notes</span></div>
+        <div class="capability-item"><span class="capability-item-name">Search Chats</span><span class="capability-item-desc">Search previous conversations by title and message content, optionally filtered by date.</span><span class="capability-tag tag-chat">Chats</span></div>
+        <div class="capability-item"><span class="capability-item-name">View Chat</span><span class="capability-item-desc">Retrieve the full conversation history of a chat by ID.</span><span class="capability-tag tag-chat">Chats</span></div>
+        <div class="capability-item"><span class="capability-item-name">List Memories</span><span class="capability-item-desc">Retrieve all stored memories for the user.</span><span class="capability-tag tag-memory">Memory</span></div>
+        <div class="capability-item"><span class="capability-item-name">Search Memories</span><span class="capability-item-desc">Find relevant memories by semantic similarity to a query.</span><span class="capability-tag tag-memory">Memory</span></div>
+        <div class="capability-item"><span class="capability-item-name">Add Memory</span><span class="capability-item-desc">Store a new persistent memory that persists across sessions.</span><span class="capability-tag tag-memory">Memory</span></div>
+        <div class="capability-item"><span class="capability-item-name">Update Memory</span><span class="capability-item-desc">Replace the content of an existing memory by ID.</span><span class="capability-tag tag-memory">Memory</span></div>
+        <div class="capability-item"><span class="capability-item-name">Delete Memory</span><span class="capability-item-desc">Remove a stored memory by ID.</span><span class="capability-tag tag-memory">Memory</span></div>
+        <div class="capability-item"><span class="capability-item-name">Get Current Timestamp</span><span class="capability-item-desc">Retrieve the current Unix timestamp for time-aware reasoning.</span><span class="capability-tag tag-time">Time</span></div>
+        <div class="capability-item"><span class="capability-item-name">Calculate Timestamp</span><span class="capability-item-desc">Compute timestamps relative to now — days, weeks, months, or years ago.</span><span class="capability-tag tag-time">Time</span></div>
+        <div class="capability-item"><span class="capability-item-name">View Skill</span><span class="capability-item-desc">Load full instructions for any skill in the available skills manifest on demand.</span><span class="capability-tag tag-skill">Skill</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-logo">
+    <svg><use href="#sbp-logo"/></svg>
+  </div>
+  <div class="footer-note">Internal use only · Not for redistribution</div>
+</footer>
+
+</body>
+</html>
+
+							<script>
+                            	
+							</script>
+                        </body>
+                        </html>
+                    
